@@ -1,0 +1,26 @@
+
+{% load static %}
+<div class="navbar">
+  <div class="nav_icon">
+      <i class="fa fa-bars"></i>
+  </div>
+  <div class="navbar__left1">
+      <span>
+          <a href="/"><img src="{% static 'qc.png' %}" alt="logo"/></a>
+      </span>
+      <a className="font-bold text-title">
+          Welcome to QC360 AMS
+      </a>
+  </div>
+  <div class="navbar__right">
+      <a href="#">
+          <i class="fa fa-search"></i>
+      </a>
+      <a href="#">
+          <i class="fa fa-clock-o"></i>
+      </a>
+      <a href="#" onClick={this.onLogoutClick} data-toggle="tooltip" data-placement="bottom" title="Logout">
+          <i class="fa fa-power-off text-danger"></i>
+      </a>
+  </div>
+</div>

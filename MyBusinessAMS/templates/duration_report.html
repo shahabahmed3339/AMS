@@ -1,0 +1,251 @@
+
+{% load static %}
+<html>
+  <head>
+    <title>Attendance Management System</title>
+
+    <link rel="shortcut icon" type="image/png" href="{% static 'qc.ico' %}"/>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+
+    
+  </head>
+  
+  <body>
+    <main>
+      {% include  "navbar1.html" %}
+      <div class="container">
+        <div class="row">
+        <div class="col">
+        <h3>Duration Report</h3>
+        <form action="{% url 'duration_report' %}" method="post">
+            {% csrf_token %}
+            <div class="form-box">
+            <div class="form-group">
+                <label for="StartDate">Start Date: </label>
+                <input type="date"
+                    id="StartDate"
+                    name="StartDate"
+                    onchange="setDate()"
+                    required
+                    class="form-control"
+                />
+            </div>
+            <div class="form-group">
+                <label for="EndDate">End Date: </label>
+                <input type="date"
+                    id="EndDate"
+                    name="EndDate"
+                    required
+                    class="form-control"
+                />
+            </div>
+
+            <div class="form-group">
+                <input type="submit"
+                    value="Submit"
+                    class="btn navbar-gradient navlink-custom"
+                    >
+            </div>
+            </div>
+        </form>
+        <table id="report">
+          <thead>
+            <tr>
+              <th colspan="15" style="background: #005fcc; font-size: 15px;">Attendance Report</th>
+            </tr>
+            </thead>
+            <thead>
+              <tr>
+                <th style="width: 200;">ID</th>
+                <th style="width: 200;">Name</th>
+                <th style="width: 200;">Department</th>
+                <th style="width: 200;">Designation</th>
+                <th style="width: 200;">Date</th>
+                <th style="width: 200;">IN Time</th>
+                <th style="width: 200;">OUT Time</th>
+                <th style="width: 200;">Total Time</th>
+                <th style="width: 200;">Work Time</th>
+              </tr>  
+            </thead>
+            <tbody>
+              {% for report in reportdata %}
+                {% for duration in report.duration_data %}
+                  <tr>
+                    <td>{{duration.ID}}</td>
+                    <td>{{duration.Name}}</td>
+                    <td>{{duration.Department}}</td>
+                    <td>{{duration.Designation}}</td>
+                    <td>{{duration.Date}}</td>
+                    <td>{{duration.IN}}</td>
+                    <td>{{duration.OUT}}</td>
+                    <td>{{duration.TotalTime}}</td>
+                    <td>{{duration.WorkTime}}</td>
+                  </tr>
+                {% endfor %}
+              {% endfor %}
+            </tbody>
+          </table>
+          <br>
+          <a href="#" id="xx" style="text-decoration:none;color:#000;background-color:#ddd;border:1px solid #ccc;padding:8px;">Download Table</a>
+        </div>
+        <div class="col">
+          <h5>Total Working Days Graph</h5>
+          <canvas id="DaysChart" style="width:100%;max-width:600px"></canvas>
+          <br>
+          <h5>Total Working Hours Graph</h5>
+          <canvas id="HoursChart" style="width:100%;max-width:600px"></canvas>
+        </div>
+      </div>
+      </div>
+    </main>
+
+
+
+
+
+
+
+
+
+    <script>
+    
+    function setDate()
+    {
+      var x = document.getElementById('StartDate').value;
+      document.getElementById('EndDate').min= x;
+    }
+
+    $(document).ready(function () {
+      function exportTableToCSV($table, filename) {
+            var $rows = $table.find('tr:has(td),tr:has(th)'),
+                tmpColDelim = String.fromCharCode(11), // vertical tab character
+                tmpRowDelim = String.fromCharCode(0), // null character
+                // actual delimiter characters for CSV format
+                colDelim = '","',
+                rowDelim = '"\r\n"',
+                csv = '"' + $rows.map(function (i, row) {
+                    var $row = $(row), $cols = $row.find('td,th');
+                    return $cols.map(function (j, col) {
+                        var $col = $(col), text = $col.text();
+                        return text.replace(/"/g, '""'); // escape double quotes
+                    }).get().join(tmpColDelim);
+                }).get().join(tmpRowDelim)
+                    .split(tmpRowDelim).join(rowDelim)
+                    .split(tmpColDelim).join(colDelim) + '"',
+                // Data URI
+                csvData = 'data:application/csv;charset=utf-8,' + encodeURIComponent(csv);
+                console.log(csv);
+              if (window.navigator.msSaveBlob) { // IE 10+
+                //alert('IE' + csv);
+                window.navigator.msSaveOrOpenBlob(new Blob([csv], {type: "text/plain;charset=utf-8;"}), "csvname.csv")
+              } 
+              else {
+                $(this).attr({ 'download': filename, 'href': csvData, 'target': '_blank' }); 
+              }
+        }
+        $("#xx").on('click', function (event) {
+            exportTableToCSV.apply(this, [$('#report'), 'Attendance Report.csv']);
+        });
+      });
+
+                var xValues = JSON.parse("{{IDS}}");
+                var yValues = JSON.parse("{{workingdays}}");
+                var maxVal = Math.max(...yValues) + 2;
+                var barColors = ["red", "green","blue","orange","brown","yellow","cyan","pink"];
+                
+                new Chart("DaysChart", {
+                  type: "line",
+                  data: {
+                    labels: xValues,
+                    datasets: [{
+                      backgroundColor: "black",
+                      borderColor: "rgb(223, 31, 31)",
+                      data: yValues,
+                      fill: false,
+                      lineTension: 0
+                    }]
+                  },
+                  options: {
+                    legend: {display: false},
+                    title: {
+                      display: true,
+                      text: "Employee's Working Days"
+                    },
+                    scales: {
+                        xAxes: [{
+                                display: true,
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Employee ID'
+                                }
+                            }],
+                        yAxes: [{
+                                display: true,
+                                ticks: {
+                                    beginAtZero: true,
+                                    max: maxVal,
+                                    stepSize: 1
+                                },
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Employee Days'
+                                }
+                            }]
+                    },
+                  },
+                });
+                
+                var yValues = JSON.parse("{{workinghours}}");
+                var maxVal = Math.max(...yValues) + 2;
+                new Chart("HoursChart", {
+                  type: "line",
+                  data: {
+                    labels: xValues,
+                    datasets: [{
+                      backgroundColor: "black",
+                      borderColor: "rgb(223, 31, 31)",
+                      data: yValues,
+                      fill: false,
+                      lineTension: 0
+                    }]
+                  },
+                  options: {
+                    legend: {display: false},
+                    title: {
+                      display: true,
+                      text: "Employee's Working Hours"
+                    },
+                    scales: {
+                        xAxes: [{
+                                display: true,
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Employee ID'
+                                }
+                            }],
+                        yAxes: [{
+                                display: true,
+                                ticks: {
+                                    beginAtZero: true,
+                                    max: maxVal,
+                                    stepSize: 1
+                                },
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Employee Hours'
+                                }
+                            }]
+                    },
+                  },
+                });
+
+    </script>
+
+  </body>
+</html>

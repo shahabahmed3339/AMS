@@ -1,0 +1,402 @@
+  .navbar {
+    background: #ffffff;
+    grid-area: nav;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px 0 30px;
+    border-bottom: 1px solid rgb(223, 31, 31);
+    }
+
+    .nav_icon {
+        display: none;
+    }
+
+    .nav_icon > i {
+        font-size: 26px;
+        color: #a5aaad;
+    }
+
+    .navbar__left > a , .navbar__left1 > a {
+        margin-right: 30px;
+        text-decoration: none;
+        color: black;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .navbar__left1 > a {
+        font-size: 20px;
+    }
+
+    .navbar__left > a:hover , .navbar__left1 > a:hover {
+        color: rgb(223, 31, 31) !important;
+    }
+
+    .navbar__left > span > a > img , .navbar__left1 > span > a > img {
+        width: 70px;
+        object-fit: contain;
+    }
+
+    .navbar__left > span , .navbar__left1 > span {
+        margin-right: 100px;
+        margin-left: 60px;
+    }
+
+    .navbar__left .active_link {
+        color: #265aac;
+        border-bottom: 3px solid #265aac;
+        padding-bottom: 12px;
+    }
+
+    .navbar__right {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .navbar__right > a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: black;
+        font-weight: 500;
+    }
+
+    .navbar__right > a:hover {
+        color: rgb(223, 31, 31);
+    }
+
+    .navbar__right > a > i {
+        color: #a5aaad;
+        font-size: 16px;
+        border-radius: 50px;
+        background: #ffffff;
+        box-shadow: 2px 2px 5px #d9d9d9, -2px -2px 5px #ffffff;
+        padding: 7px;
+    }
+
+    @media only screen and (max-width: 978px) {
+        .nav_icon {
+            display: inline;
+        }
+        .navbar__left , .navbar__left1 {
+            display: none;
+        }
+    }
+
+    @media only screen and (max-width: 480px) {
+        .navbar__left {
+            display: none;
+        }
+    }
+      body
+      {
+        background: darkgray !important;
+      }
+      main
+      {
+        background: #ffffff;
+        grid-area: main;
+        overflow-y: auto;
+      }
+      .main__container, .container
+      {
+        padding: 10px;
+        margin-bottom: 20px;
+      }
+      .main__title
+      {
+        display: flex;
+        align-items: center;
+        /* position: absolute; */
+        margin-left: 5px;
+        padding: 20px 50px 20px 20px;
+        border-radius: 20px;
+        background: darkgray;
+      }
+      .main__title > img {
+          max-height: 100px;
+          object-fit: contain;
+          margin-right: 20px;
+      }
+
+      .main__greeting > h1 {
+          font-size: 20px;
+          color: #000000;
+          margin-bottom: 5px;
+          font-weight: 700;
+          margin-left: 10px;
+      }
+
+      .main__greeting > p {
+          font-size: 14px;
+          font-weight: 700;
+          color: #a5aaad;
+      }
+      .main__cards {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr 1fr;
+          gap: 30px;
+          margin: 20px 0;
+      }
+      .card {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+          border: none;
+          padding: 15px;
+          border-radius: 5px;
+          background: whitesmoke;
+          box-shadow: 5px 5px 13px #ededed, -5px -5px 13px #ffffff;
+      }
+      
+      .card:hover {
+          background: rgb(223, 31, 31);
+      }
+      
+      .card > a, .card > a:hover {
+          text-decoration: none;
+          color: #000000;
+      }
+      
+      .card__inner {
+          padding-top: 10px;
+          align-items: center;
+      }
+      
+      .card__inner > span {
+          font-size: 25px;
+      }
+      
+      .card__inner > p {
+          margin-top: 20px;
+      }
+      .scroll-ver
+      {
+        background: darkgray;
+        overflow-y: scroll;
+        height: 480px;
+        /* width: 25%; */
+      }
+      h1
+      {
+        margin-bottom: 50px;
+        text-align: center;
+      }
+      h5
+      {
+        margin-bottom: 10px;
+      }
+      .border1
+      {
+        border: 2px solid black;
+      }
+      h1
+      {
+        margin-bottom: 50px;
+        text-align: center;
+      }
+      th,td{
+        text-align: center !important;
+        font-size: 11px;
+        border: 1px solid lightgray;
+        padding: 5px;
+        color: black;
+      }
+
+      th {
+        color: white;
+      }
+
+      th {
+        background: #0077ff;
+      }
+
+      td {
+        background: lightgray;
+      }
+      .scroll-ver
+      {
+        background: darkgray;
+        overflow-y: scroll;
+        height: 480px;
+        /* width: 25%; */
+      }
+      h1
+      {
+        margin-bottom: 50px;
+        text-align: center;
+      }
+      h5
+      {
+        margin-bottom: 10px;
+      }
+      .border1
+      {
+        border: 2px solid black;
+      }
+      .form-group {
+        margin-top: 10px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+      }
+      .form-box {
+        border: 2px solid lightgray !important;
+        border-radius: 20px !important;
+        padding: 20px 30px !important;
+        display: block !important;
+      }
+      .form-box1 {
+        padding: 20px 30px !important;
+        display: block !important;
+      }
+      .form-control {
+        border-radius: 20px !important;
+        background: rgba(128, 128, 128, 0.404) !important;
+        margin-left: 20px !important;
+        width: 69% !important;
+      }
+      .navbar-gradient{
+        margin-top: 10px;
+        background: linear-gradient(to bottom, #3895ff 0%, #3895ff 100%);
+        border-radius: 10px !important;
+        color: white !important;
+      }
+      
+      .navlink-custom:hover{
+        background: linear-gradient(to bottom, #0077ff 0%, #0077ff 100%);
+        border-radius: 10px;
+        color: white !important;
+      }
+      
+      .bg-gradient{
+        background: linear-gradient(to right, #89f7fe 0%, #66a6ff 100%);
+        padding-bottom: 5px;
+        padding-left: 5px;
+        padding-right: 5px;
+        border-radius: 10px;
+      }
+      
+      .img-custom{
+        width: 90%;
+      }
+      
+      th,td{
+        text-align: center !important;
+        font-size: 11px;
+        border: 1px solid lightgray;
+        padding: 5px;
+        color: black;
+      }
+      
+      th {
+        color: white;
+      }
+      
+      th {
+        background: #0077ff;
+      }
+      
+      td {
+        background: lightgray;
+      }
+      
+      .cols {
+        display: flex;
+        align-items: center;
+      }
+      
+      .margs {
+        margin: 10px;
+      }
+      
+      .margs1 {
+        margin: 0 10px 0 0;
+      }
+      
+      .react-tagsinput-input {
+        font-family: inherit !important;
+        font-size: inherit !important;
+        border-radius: 5px;
+      }
+      
+      .react-tagsinput-tag {
+        background-color: rgb(223, 31, 31) !important;
+        border-radius: 5px !important;
+        border: 1px solid rgb(223, 31, 31) !important;
+        color: black !important;
+        font-family: inherit !important;
+        font-size: inherit !important;
+      }
+      
+      .react-tagsinput--focused {
+        border-color: #ced4da !important;
+      }
+      
+      .action2 {
+        color: black;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      
+      .action2:hover {
+        color: green;
+      }
+      
+      .div-1 {
+        padding: 5px;
+        border-radius: 8px;
+        display: inline-block;
+        border: 1px solid rgb(223, 31, 31);
+      }
+      
+      .form-group {
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .form-box {
+        border: 2px solid lightgray;
+        border-radius: 20px;
+        padding: 20px 30px;
+        display: block;
+      }
+      
+      .form-box1 {
+        padding: 20px 30px;
+        display: block;
+      }
+      
+      .form-control {
+        border-radius: 20px;
+        background: rgba(128, 128, 128, 0.404);
+        margin-left: 20px;
+        width: 69%;
+      }
+      
+      .alert {
+        color: green;
+        font-weight: 500;
+      }
+      
+      .alert > a {
+        color: green;
+      }
+      
+      .alert > a:hover {
+        color: rgb(223, 31, 31);
+      }
+      
+      .react-tabs__tab--selected {
+        background: green !important;
+        border: 2px solid gray !important;
+        color: white !important;
+        font-weight: 500;
+      }
+      
+      .react-tabs__tab {
+        border: 1px solid gray !important;
+        border-radius: 5px 5px 0 0;
+      }
